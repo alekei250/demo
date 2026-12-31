@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raíz Maya — Botánica Medicinal | Demo Interactiva</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#1E3A2F',
+              light: '#2D5244',
+              dark: '#142820',
+            },
+            sage: {
+              DEFAULT: '#6B8E78',
+              light: '#E7EFEA',
+              soft: '#D3E1D8',
+            },
+            cream: {
+              DEFAULT: '#F9F6F0',
+              dark: '#EFE9DE',
+            },
+            earth: {
+              DEFAULT: '#A46D45',
+              light: '#C89B7B',
+              dark: '#7D5132',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F9F6F0;
+      color: #1E3A2F;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Smooth drawer & modal transitions */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE9DE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6B8E78;
+      border-radius: 9999px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 1. BANNER SUPERIOR INFORMATIVO -->
+  <div class="bg-forest-dark text-cream text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <svg class="w-4 h-4 text-earth-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+      <span><strong>Fase 1:</strong> Entregas locales y regionales en la <strong>Península de Yucatán</strong> (Mérida, Valladolid, Campeche, Cancún, Playa del Carmen)</span>
+    </span>
+  </div>
+
+  <!-- HEADER / NAVEGACIÓN PRINCIPAL -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-sage-soft shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        <!-- Logo -->
+        <button onclick="switchTab('tienda')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-cream shadow-sm group-hover:bg-forest-light transition-colors shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c0-6.5 4.5-11 9-12-1 6-4.5 10.5-9 12z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c0-6.5-4.5-11-9-12 1 6 4.5 10.5 9 12z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c0-2.5 1.5-4.5 0-6-1.5 1.5 0 3.5 0 6z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif-title text-lg sm:text-xl font-bold text-forest tracking-tight">Raíz Maya</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-earth font-semibold">Botánica Medicinal</div>
+          </div>
+        </button>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-1 bg-cream-dark p-1 rounded-xl border border-sage-soft">
+          <button onclick="switchTab('tienda')" id="nav-tienda" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-forest text-cream shadow-sm">
+            Tienda
+          </button>
+          <button onclick="switchTab('seguimiento')" id="nav-seguimiento" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-forest hover:bg-sage-light">
+            Seguimiento de Pedido
+          </button>
+          <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-forest hover:bg-sage-light flex items-center gap-1.5">
+            <span>Panel Admin</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-earth/20 text-earth-dark font-bold">Demo</span>
+          </button>
+        </nav>
+
+        <!-- Botón Carrito -->
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-cream px-3.5 sm:px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cart-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-earth text-white text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+
+      <!-- Navegación Móvil -->
+      <div class="flex md:hidden items-center gap-1 pb-3 overflow-x-auto">
+        <button onclick="switchTab('tienda')" id="mnav-tienda" class="mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-forest text-cream text-center">
+          Tienda
+        </button>
+        <button onclick="switchTab('seguimiento')" id="mnav-seguimiento" class="mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-cream-dark text-forest text-center">
+          Seguimiento
+        </button>
+        <button onclick="switchTab('admin')" id="mnav-admin" class="mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-cream-dark text-forest text-center">
+          Panel Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VISTA 1: TIENDA ==================== -->
+    <section id="view-tienda" class="animate-fade-in">
+      <!-- Hero Compacto -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest via-forest-light to-[#3A6351] text-cream p-6 sm:p-10 mb-8 shadow-md">
+        <div class="absolute right-0 top-0 -mt-10 -mr-10 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/2 w-48 h-48 rounded-full bg-earth/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full mb-4 text-cream">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            Herbolaria tradicional del sureste
+          </span>
+          <h1 class="font-serif-title text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-3">
+            Bienestar natural desde la tierra maya hasta tu puerta
+          </h1>
+          <p class="text-cream/85 text-sm sm:text-base mb-6 leading-relaxed">
+            Infusiones orgánicas, extractos puros, pomadas artesanales y plantas vivas cultivadas en Yucatán. Envíos seguros y rápidos en toda la Península.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="document.getElementById('catalogo-section').scrollIntoView({behavior:'smooth'})" class="bg-earth hover:bg-earth-dark text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm">
+              Explorar catálogo
+            </button>
+            <button onclick="switchTab('seguimiento')" class="bg-white/10 hover:bg-white/20 text-cream border border-white/25 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              Rastrear mi pedido
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros y Buscador -->
+      <div id="catalogo-section" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1" id="category-filters">
+          <!-- Generado por JS -->
+        </div>
+
+        <div class="relative w-full lg:w-80">
+          <svg class="w-4 h-4 text-sage absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            oninput="renderCatalog()"
+            placeholder="Buscar moringa, chaya, árnica..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-sage-soft bg-white text-sm text-forest placeholder:text-sage focus:outline-none focus:ring-2 focus:ring-sage focus:border-transparent shadow-sm"
+          />
+        </div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Estado vacío de búsqueda -->
+      <div id="empty-catalog" class="hidden text-center py-16 bg-white rounded-3xl border border-sage-soft">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-sage-light text-forest flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-forest mb-1">No encontramos productos</h3>
+        <p class="text-sm text-sage">Intenta con otra palabra o selecciona la categoría "Todos".</p>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: SEGUIMIENTO DE PEDIDO ==================== -->
+    <section id="view-seguimiento" class="hidden animate-fade-in">
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-6">
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-forest">Seguimiento de Pedido</h2>
+          <p class="text-sm text-forest/70 mt-1">Consulta en tiempo real el avance de tu envío local o regional en la Península.</p>
+        </div>
+
+        <div id="tracking-content" class="bg-white rounded-3xl border border-sage-soft shadow-sm p-6 sm:p-8">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 3: PANEL ADMINISTRADOR (DEMO) ==================== -->
+    <section id="view-admin" class="hidden animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-earth/15 text-earth-dark mb-2">
+            Vista de demostración para el cliente
+          </span>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-forest">Panel Administrador</h2>
+          <p class="text-sm text-forest/70 mt-1">Ajusta precios o inventario aquí y observa cómo se actualiza la tienda en vivo.</p>
+        </div>
+        <button onclick="switchTab('tienda')" class="self-start sm:self-auto text-sm font-semibold text-forest bg-sage-light hover:bg-sage-soft px-4 py-2 rounded-xl transition-colors">
+          Ver cambios en la tienda →
+        </button>
+      </div>
+
+      <!-- Tarjetas KPI -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8" id="admin-kpis">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Tabla de Inventario -->
+      <div class="bg-white rounded-3xl border border-sage-soft shadow-sm overflow-hidden mb-8">
+        <div class="px-6 py-4 border-b border-sage-soft flex items-center justify-between bg-cream/60">
+          <h3 class="font-semibold text-forest">Control de Inventario y Precios</h3>
+          <span class="text-xs text-sage font-medium">Cambios en tiempo real</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-sage-light/60 text-forest/80 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-5 py-3">Producto</th>
+                <th class="px-5 py-3">Categoría</th>
+                <th class="px-5 py-3">Precio (MXN)</th>
+                <th class="px-5 py-3">Stock</th>
+                <th class="px-5 py-3">Estatus</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inventory-body" class="divide-y divide-sage-soft/70">
+              <!-- Generado por JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lista de Pedidos -->
+      <div class="bg-white rounded-3xl border border-sage-soft shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-sage-soft flex items-center justify-between bg-cream/60">
+          <h3 class="font-semibold text-forest">Pedidos Recientes</h3>
+          <span class="text-xs text-sage font-medium">Cambia el estatus para actualizar "Seguimiento"</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-sage-light/60 text-forest/80 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-5 py-3">Orden</th>
+                <th class="px-5 py-3">Cliente / Ciudad</th>
+                <th class="px-5 py-3">Entrega</th>
+                <th class="px-5 py-3">Total</th>
+                <th class="px-5 py-3">Estatus del pedido</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-body" class="divide-y divide-sage-soft/70">
+              <!-- Generado por JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER CON NOTA DE DEMOSTRACIÓN -->
+  <footer class="mt-12 border-t border-sage-soft bg-cream-dark/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div class="text-xs text-forest/75">
+        <strong class="text-forest">Raíz Maya — Botánica Medicinal</strong> · Fase 1: Península de Yucatán
+      </div>
+      <div class="inline-flex items-center gap-2 text-xs font-medium bg-white border border-sage-soft text-forest/80 px-3.5 py-1.5 rounded-full shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-earth"></span>
+        Prototipo interactivo conceptual — Los pagos, envíos e inventario están simulados para demostración
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DRAWER DEL CARRITO ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" id="cart-backdrop" class="drawer-backdrop absolute inset-0 bg-forest-dark/50 opacity-0 backdrop-blur-[2px]"></div>
+    <aside id="cart-panel" class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col translate-x-full">
+      <div class="px-6 py-4 bg-white border-b border-sage-soft flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-title text-xl font-bold text-forest">Tu Carrito</h3>
+          <p class="text-xs text-sage" id="cart-item-count-label">0 productos</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl hover:bg-sage-light text-forest flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Generado por JS -->
+      </div>
+
+      <div class="p-5 bg-white border-t border-sage-soft space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-forest/70">Subtotal</span>
+          <span id="cart-subtotal" class="text-lg font-bold text-forest">$0 MXN</span>
+        </div>
+        <p class="text-[11px] text-sage">El costo de envío local o regional se calcula en el siguiente paso.</p>
+        <button id="btn-checkout" onclick="openCheckout()" class="w-full bg-forest hover:bg-forest-light disabled:opacity-40 disabled:cursor-not-allowed text-cream font-semibold py-3.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2">
+          <span>Proceder al pago</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MODAL CHECKOUT PASO A PASO ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="fixed inset-0 bg-forest-dark/60 backdrop-blur-[2px]" onclick="closeCheckout()"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative bg-cream w-full max-w-2xl rounded-3xl shadow-2xl border border-sage-soft overflow-hidden my-8">
+        <!-- Header Checkout -->
+        <div class="px-6 py-4 bg-white border-b border-sage-soft flex items-center justify-between">
+          <div>
+            <h3 class="font-serif-title text-xl font-bold text-forest">Finalizar Compra</h3>
+            <p class="text-xs text-sage">Flujo de demostración — Península de Yucatán</p>
+          </div>
+          <button onclick="closeCheckout()" class="w-9 h-9 rounded-xl hover:bg-sage-light text-forest flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Stepper -->
+        <div class="px-6 py-3 bg-cream-dark/70 border-b border-sage-soft flex items-center justify-between text-xs font-semibold">
+          <div id="step-indicator-1" class="flex items-center gap-2 text-forest">
+            <span class="w-6 h-6 rounded-full bg-forest text-cream flex items-center justify-center text-xs">1</span>
+            <span class="hidden sm:inline">Datos y Envío</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-sage-soft mx-3"></div>
+          <div id="step-indicator-2" class="flex items-center gap-2 text-sage">
+            <span class="w-6 h-6 rounded-full bg-sage-soft text-forest flex items-center justify-center text-xs">2</span>
+            <span class="hidden sm:inline">Pago (Simulado)</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-sage-soft mx-3"></div>
+          <div id="step-indicator-3" class="flex items-center gap-2 text-sage">
+            <span class="w-6 h-6 rounded-full bg-sage-soft text-forest flex items-center justify-center text-xs">3</span>
+            <span class="hidden sm:inline">Confirmación</span>
+          </div>
+        </div>
+
+        <!-- Cuerpo de pasos -->
+        <div class="p-6 max-h-[75vh] overflow-y-auto" id="checkout-body">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-forest-dark text-cream text-sm font-medium px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-white/10">
+      <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+      </svg>
+      <span id="toast-message">Agregado al carrito</span>
+    </div>
+  </div>
+
+  <script>
+    // ==================== ESTADO DE LA APLICACIÓN ====================
+    const CATEGORIES = [
+      'Todos',
+      'Infusiones y Tés',
+      'Extractos y Aceites',
+      'Pomadas',
+      'Plantas Vivas'
+    ];
+
+    let products = [
+      {
+        id: 1,
+        name: 'Té de Moringa Orgánica',
+        category: 'Infusiones y Tés',
+        price: 165,
+        stock: 24,
+        unit: 'Bolsa 100g',
+        desc: 'Hojas deshidratadas a la sombra. Uso tradicional como apoyo nutricional y energía natural.',
+        gradient: 'from-[#DCE8DC] to-[#9AB89E]',
+        icon: 'leaf'
+      },
+      {
+        id: 2,
+        name: 'Extracto de Chaya Silvestre',
+        category: 'Extractos y Aceites',
+        price: 240,
+        stock: 15,
+        unit: 'Gotero 60ml',
+        desc: 'Concentrado artesanal de chaya yucateca. Tradicionalmente valorado por sus antioxidantes.',
+        gradient: 'from-[#CFE0D5] to-[#6B8E78]',
+        icon: 'drop'
+      },
+      {
+        id: 3,
+        name: 'Pomada de Árnica y Romero',
+        category: 'Pomadas',
+        price: 185,
+        stock: 4,
+        unit: 'Tarro 120g',
+        desc: 'Bálsamo con cera de abeja maya ideal para masajes musculares y descanso corporal.',
+        gradient: 'from-[#EFE1CE] to-[#C89B7B]',
+        icon: 'jar'
+      },
+      {
+        id: 4,
+        name: 'Infusión de Jamaica y Jengibre',
+        category: 'Infusiones y Tés',
+        price: 150,
+        stock: 18,
+        unit: 'Bolsa 120g',
+        desc: 'Mezcla digestiva y refrescante con flor de jamaica seca y raíz de jengibre orgánico.',
+        gradient: 'from-[#F2D7D5] to-[#B87B75]',
+        icon: 'tea'
+      },
+      {
+        id: 5,
+        name: 'Aceite Esencial de Ruda y Eucalipto',
+        category: 'Extractos y Aceites',
+        price: 220,
+        stock: 9,
+        unit: 'Frasco 30ml',
+        desc: 'Aroma herbal intenso para aromaterapia, vaporizaciones y relajación nocturna.',
+        gradient: 'from-[#D9E4DC] to-[#7B9E87]',
+        icon: 'drop'
+      },
+      {
+        id: 6,
+        name: 'Cápsulas de Neem Puro',
+        category: 'Extractos y Aceites',
+        price: 280,
+        stock: 3,
+        unit: 'Frasco 60 cáps.',
+        desc: 'Hoja molida de neem en cápsula vegetal. Apoyo tradicional para el bienestar digestivo.',
+        gradient: 'from-[#E2E6D5] to-[#8FA074]',
+        icon: 'capsule'
+      },
+      {
+        id: 7,
+        name: 'Planta viva de Sábila (Aloe Vera)',
+        category: 'Plantas Vivas',
+        price: 195,
+        stock: 11,
+        unit: 'Maceta 15cm',
+        desc: 'Planta aclimatada en Yucatán, lista para jardín o balcón. Entrega cuidada en la Península.',
+        gradient: 'from-[#D6E7D6] to-[#5F8A66]',
+        icon: 'plant'
+      },
+      {
+        id: 8,
+        name: 'Pomada de Caléndula y Manzanilla',
+        category: 'Pomadas',
+        price: 175,
+        stock: 14,
+        unit: 'Tarro 100g',
+        desc: 'Fórmula suave para piel seca e irritada, elaborada en pequeños lotes en Mérida.',
+        gradient: 'from-[#F5E8CE] to-[#D4A96A]',
+        icon: 'jar'
+      }
+    ];
+
+    let activeCategory = 'Todos';
+    let cart = []; // [{ productId, qty }]
+    let checkoutStep = 1;
+    let checkoutData = {
+      name: '',
+      phone: '',
+      address: '',
+      city: 'Mérida, Yucatán',
+      shippingType: 'local', // local | regional | pickup
+      paymentMethod: 'mercadopago' // mercadopago | stripe | cash
+    };
+
+    const SHIPPING_OPTIONS = {
+      local: { label: 'Envío local (Mérida y zona metropolitana)', cost: 60, eta: 'Mismo día o 24 hrs' },
+      regional: { label: 'Envío regional Península (Campeche / Q. Roo)', cost: 130, eta: '2 a 3 días hábiles' },
+      pickup: { label: 'Recolección en punto / tienda (Mérida Centro)', cost: 0, eta: 'Listo en 2 hrs' }
+    };
+
+    const ORDER_STATUSES = ['Recibido', 'Preparando', 'Enviado', 'Entregado'];
+
+    // Pedidos iniciales de demostración
+    let orders = [
+      {
+        id: 'RM-2026-4810',
+        date: 'Hoy, 10:25 AM',
+        customer: 'Mariana López',
+        city: 'Valladolid, Yucatán',
+        shippingLabel: SHIPPING_OPTIONS.regional.label,
+        paymentLabel: 'Mercado Pago',
+        items: [
+          { name: 'Té de Moringa Orgánica', qty: 2, price: 165 },
+          { name: 'Pomada de Árnica y Romero', qty: 1, price: 185 }
+        ],
+        subtotal: 515,
+        shippingCost: 130,
+        total: 645,
+        status: 'Enviado'
+      }
+    ];
+    let lastOrderId = 'RM-2026-4810';
+
+    // ==================== ICONOS SVG BOTÁNICOS ====================
+    function getProductSVG(type) {
+      const cls = 'w-20 h-20 text-forest/80 drop-shadow-sm';
+      switch (type) {
+        case 'leaf':
+          return `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 50C14 26 30 14 50 14C50 34 38 50 14 50Z" fill="rgba(255,255,255,0.45)"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 50L44 20"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M26 38H37M32 32V22"/>
+          </svg>`;
+        case 'drop':
+          return `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M32 10C32 10 14 30 14 42C14 51.94 22.06 58 32 58C41.94 58 50 51.94 50 42C50 30 32 10 32 10Z" fill="rgba(255,255,255,0.45)"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M24 41C24 45.4 27.6 49 32 49"/>
+          </svg>`;
+        case 'jar':
+          return `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="18" y="12" width="28" height="8" rx="3" fill="rgba(255,255,255,0.6)"/>
+            <rect x="15" y="20" width="34" height="32" rx="8" fill="rgba(255,255,255,0.45)"/>
+            <rect x="22" y="30" width="20" height="12" rx="3" stroke-dasharray="2 2"/>
+          </svg>`;
+        case 'tea':
+          return `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 26H44V38C44 46.28 37.28 53 29 53C20.72 53 14 46.28 14 38V26Z" fill="rgba(255,255,255,0.45)"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M44 30H48C51.31 30 54 32.69 54 36C54 39.31 51.31 42 48 42H44"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 19C23 16 25 14 25 11M32 19C32 16 34 14 34 11"/>
+          </svg>`;
+        case 'capsule':
+          return `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="21" y="12" width="22" height="40" rx="11" transform="rotate(35 32 32)" fill="rgba(255,255,255,0.45)"/>
+            <path stroke-linecap="round" d="M23 26L41 38"/>
+          </svg>`;
+        default: // plant
+          return `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 40H44L40 54H24L20 40Z" fill="rgba(255,255,255,0.6)"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M32 40V14M32 40C26 30 18 26 14 22M32 40C38 30 46 26 50 22" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M32 28C26 20 22 14 24 10M32 28C38 20 42 14 40 10"/>
+          </svg>`;
+      }
+    }
+
+    function formatMXN(amount) {
+      return `$${Number(amount).toLocaleString('es-MX')} MXN`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // ==================== NAVEGACIÓN ENTRE VISTAS ====================
+    function switchTab(tab) {
+      ['tienda', 'seguimiento', 'admin'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+
+        // Desktop nav
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.classList.add('bg-forest', 'text-cream', 'shadow-sm');
+          btn.classList.remove('text-forest', 'hover:bg-sage-light');
+        } else {
+          btn.classList.remove('bg-forest', 'text-cream', 'shadow-sm');
+          btn.classList.add('text-forest', 'hover:bg-sage-light');
+        }
+
+        // Mobile nav
+        const mbtn = document.getElementById(`mnav-${t}`);
+        if (t === tab) {
+          mbtn.classList.add('bg-forest', 'text-cream');
+          mbtn.classList.remove('bg-cream-dark', 'text-forest');
+        } else {
+          mbtn.classList.remove('bg-forest', 'text-cream');
+          mbtn.classList.add('bg-cream-dark', 'text-forest');
+        }
+      });
+
+      if (tab === 'tienda') renderCatalog();
+      if (tab === 'seguimiento') renderTracking();
+      if (tab === 'admin') renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== CATÁLOGO Y FILTROS ====================
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
+          active
+            ? 'bg-forest text-cream border-forest shadow-sm'
+            : 'bg-white text-forest border-sage-soft hover:bg-sage-light'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'Todos' || p.category === activeCategory;
+        const matchSearch = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-catalog');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => {
+        const outOfStock = p.stock <= 0;
+        const lowStock = p.stock > 0 && p.stock <= 5;
+        const stockBadge = outOfStock
+          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-700">Agotado</span>`
+          : lowStock
+            ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Últimas ${p.stock} pzas</span>`
+            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-forest">${p.stock} disponibles</span>`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-sage-soft overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group">
+            <div class="relative h-44 bg-gradient-to-br ${p.gradient} flex items-center justify-center p-4">
+              <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/80 text-forest">
+                ${p.category}
+              </span>
+              <div class="absolute bottom-3 right-3">${stockBadge}</div>
+              <div class="transform group-hover:scale-105 transition-transform duration-300">
+                ${getProductSVG(p.icon)}
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="text-xs text-sage font-medium mb-1">${p.unit}</div>
+              <h3 class="font-serif-title text-lg font-bold text-forest leading-snug mb-2">${p.name}</h3>
+              <p class="text-xs text-forest/70 leading-relaxed mb-4 flex-1">${p.desc}</p>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-sage-soft/60">
+                <div class="text-lg font-bold text-forest">${formatMXN(p.price)}</div>
+                <button
+                  onclick="addToCart(${p.id})"
+                  ${outOfStock ? 'disabled' : ''}
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    outOfStock
+                      ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                      : 'bg-forest hover:bg-forest-light text-cream active:scale-95 shadow-sm'
+                  }"
+                >
+                  ${outOfStock ? 'Sin stock' : 'Agregar al carrito'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== CARRITO ====================
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+
+      const existing = cart.find(i => i.productId === productId);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast(`Solo hay ${prod.stock} disponibles de este producto`);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ productId, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`"${prod.name}" agregado al carrito`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => i.productId === productId);
+      const prod = products.find(p => p.id === productId);
+      if (!item || !prod) return;
+
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        cart = cart.filter(i => i.productId !== productId);
+      } else if (nextQty > prod.stock) {
+        showToast(`Stock máximo alcanzado (${prod.stock} pzas)`);
+      } else {
+        item.qty = nextQty;
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.productId !== productId);
+      updateCartUI();
+    }
+
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => {
+        const prod = products.find(p => p.id === item.productId);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-item-count-label').textContent = `${totalItems} ${totalItems === 1 ? 'producto' : 'productos'}`;
+      document.getElementById('cart-subtotal').textContent = formatMXN(getCartSubtotal());
+      document.getElementById('btn-checkout').disabled = cart.length === 0;
+
+      const list = document.getElementById('cart-items-list');
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-14">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-sage-light text-forest flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17"/>
+              </svg>
+            </div>
+            <p class="font-semibold text-forest">Tu carrito está vacío</p>
+            <p class="text-xs text-sage mt-1">Agrega plantas o infusiones del catálogo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => {
+        const p = products.find(pr => pr.id === item.productId);
+        if (!p) return '';
+        return `
+          <div class="bg-white rounded-2xl border border-sage-soft p-3.5 flex items-center gap-3 shadow-sm">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${p.gradient} flex items-center justify-center shrink-0">
+              <div class="scale-50">${getProductSVG(p.icon)}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-sm text-forest truncate">${p.name}</div>
+              <div class="text-xs text-sage">${formatMXN(p.price)} c/u</div>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="updateCartQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-sage-light hover:bg-sage-soft text-forest font-bold text-sm">−</button>
+                <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+                <button onclick="updateCartQty(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-sage-light hover:bg-sage-soft text-forest font-bold text-sm">+</button>
+              </div>
+            </div>
+            <div class="text-right flex flex-col items-end justify-between self-stretch">
+              <button onclick="removeFromCart(${p.id})" class="text-xs text-sage hover:text-red-600 font-medium">Quitar</button>
+              <div class="text-sm font-bold text-forest">${formatMXN(p.price * item.qty)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      const panel = document.getElementById('cart-panel');
+      if (open) {
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-x-full');
+        });
+      } else {
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-x-full');
+        setTimeout(() => drawer.classList.add('hidden'), 260);
+      }
+    }
+
+    // ==================== CHECKOUT PASO A PASO ====================
+    function openCheckout() {
+      if (cart.length === 0) return;
+      toggleCart(false);
+      checkoutStep = 1;
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      renderCheckoutStep();
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function updateStepperUI() {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById(`step-indicator-${i}`);
+        const active = i <= checkoutStep;
+        el.className = `flex items-center gap-2 ${active ? 'text-forest' : 'text-sage'}`;
+        el.querySelector('span').className = `w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+          active ? 'bg-forest text-cream' : 'bg-sage-soft text-forest'
+        }`;
+      }
+    }
+
+    function renderCheckoutStep() {
+      updateStepperUI();
+      const body = document.getElementById('checkout-body');
+      const subtotal = getCartSubtotal();
+      const shipOpt = SHIPPING_OPTIONS[checkoutData.shippingType];
+      const total = subtotal + shipOpt.cost;
+
+      if (checkoutStep === 1) {
+        body.innerHTML = `
+          <div class="space-y-5 animate-fade-in">
+            <div>
+              <h4 class="font-semibold text-forest mb-3">1. Selecciona tipo de entrega</h4>
+              <div class="space-y-2.5">
+                ${Object.entries(SHIPPING_OPTIONS).map(([key, opt]) => `
+                  <label class="flex items-start justify-between gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all ${
+                    checkoutData.shippingType === key
+                      ? 'bg-sage-light/70 border-forest shadow-sm'
+                      : 'bg-white border-sage-soft hover:bg-sage-light/30'
+                  }">
+                    <div class="flex items-start gap-3">
+                      <input type="radio" name="shippingType" value="${key}" ${checkoutData.shippingType === key ? 'checked' : ''}
+                        onchange="checkoutData.shippingType='${key}'; renderCheckoutStep();" class="mt-1 accent-forest" />
+                      <div>
+                        <div class="text-sm font-semibold text-forest">${opt.label}</div>
+                        <div class="text-xs text-sage">Estimado: ${opt.eta}</div>
+                      </div>
+                    </div>
+                    <div class="text-sm font-bold text-forest whitespace-nowrap">${opt.cost === 0 ? 'Gratis' : formatMXN(opt.cost)}</div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Nombre completo *</label>
+                <input id="ck-name" type="text" value="${checkoutData.name}" placeholder="Ej. Carlos Pech"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-sage-soft bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Teléfono / WhatsApp *</label>
+                <input id="ck-phone" type="tel" value="${checkoutData.phone}" placeholder="Ej. 999 123 4567"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-sage-soft bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Ciudad / Municipio</label>
+                <select id="ck-city" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-soft bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                  ${['Mérida, Yucatán','Valladolid, Yucatán','Progreso, Yucatán','Campeche, Campeche','Ciudad del Carmen, Campeche','Cancún, Quintana Roo','Playa del Carmen, Quintana Roo','Tulum, Quintana Roo']
+                    .map(c => `<option ${checkoutData.city === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-forest mb-1">Dirección de entrega *</label>
+                <input id="ck-address" type="text" value="${checkoutData.address}" placeholder="Calle, número y colonia"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-sage-soft bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage" />
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-sage-soft p-4 flex items-center justify-between">
+              <div class="text-xs text-forest/75">
+                Subtotal: <strong>${formatMXN(subtotal)}</strong> + Envío: <strong>${shipOpt.cost === 0 ? 'Gratis' : formatMXN(shipOpt.cost)}</strong>
+              </div>
+              <div class="text-base font-bold text-forest">Total: ${formatMXN(total)}</div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-1">
+              <button onclick="closeCheckout()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-sage-light">Cancelar</button>
+              <button onclick="goToPaymentStep()" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-forest hover:bg-forest-light text-cream shadow-sm">
+                Continuar al pago →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (checkoutStep === 2) {
+        body.innerHTML = `
+          <div class="space-y-5 animate-fade-in">
+            <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-3.5 text-xs flex items-start gap-2.5">
+              <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span><strong>Modo Demostración:</strong> No se realizará ningún cobro real. Puedes probar cualquier opción para completar la orden.</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer ${checkoutData.paymentMethod === 'mercadopago' ? 'bg-sage-light/70 border-forest' : 'bg-white border-sage-soft'}">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="pm" value="mercadopago" ${checkoutData.paymentMethod === 'mercadopago' ? 'checked' : ''} onchange="checkoutData.paymentMethod='mercadopago'; renderCheckoutStep();" class="accent-forest" />
+                  <div>
+                    <div class="text-sm font-semibold text-forest">Mercado Pago</div>
+                    <div class="text-xs text-sage">Tarjeta, OXXO o transferencia SPEI</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">MP</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer ${checkoutData.paymentMethod === 'stripe' ? 'bg-sage-light/70 border-forest' : 'bg-white border-sage-soft'}">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="pm" value="stripe" ${checkoutData.paymentMethod === 'stripe' ? 'checked' : ''} onchange="checkoutData.paymentMethod='stripe'; renderCheckoutStep();" class="accent-forest" />
+                  <div>
+                    <div class="text-sm font-semibold text-forest">Tarjeta de Crédito / Débito (Stripe)</div>
+                    <div class="text-xs text-sage">Visa, Mastercard o Amex</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Tarjeta</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3.5 rounded-2xl border ${checkoutData.shippingType === 'regional' ? 'opacity-50 cursor-not-allowed bg-gray-50' : 'cursor-pointer ' + (checkoutData.paymentMethod === 'cash' ? 'bg-sage-light/70 border-forest' : 'bg-white border-sage-soft')}">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="pm" value="cash" ${checkoutData.shippingType === 'regional' ? 'disabled' : ''} ${checkoutData.paymentMethod === 'cash' ? 'checked' : ''} onchange="checkoutData.paymentMethod='cash'; renderCheckoutStep();" class="accent-forest" />
+                  <div>
+                    <div class="text-sm font-semibold text-forest">Pago contra entrega (solo local / tienda)</div>
+                    <div class="text-xs text-sage">Efectivo o terminal al recibir</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            ${checkoutData.paymentMethod === 'stripe' ? `
+              <div class="bg-white rounded-2xl border border-sage-soft p-4 space-y-3">
+                <div class="text-xs font-semibold text-forest">Datos de tarjeta (simulados)</div>
+                <input type="text" value="4242 •••• •••• 4242" class="w-full px-3.5 py-2 rounded-xl border border-sage-soft text-sm bg-cream/40" readonly />
+                <div class="grid grid-cols-2 gap-3">
+                  <input type="text" value="12/28" class="w-full px-3.5 py-2 rounded-xl border border-sage-soft text-sm bg-cream/40" readonly />
+                  <input type="text" value="123" class="w-full px-3.5 py-2 rounded-xl border border-sage-soft text-sm bg-cream/40" readonly />
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="bg-white rounded-2xl border border-sage-soft p-4 flex items-center justify-between">
+              <span class="text-sm text-forest/75">Total a pagar:</span>
+              <span class="text-xl font-bold text-forest">${formatMXN(total)}</span>
+            </div>
+
+            <div class="flex justify-between gap-3 pt-1">
+              <button onclick="checkoutStep=1; renderCheckoutStep();" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-sage-light">← Regresar</button>
+              <button onclick="confirmOrder()" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-earth hover:bg-earth-dark text-white shadow-sm">
+                Confirmar pedido (Simular pago)
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const order = orders.find(o => o.id === lastOrderId);
+        body.innerHTML = `
+          <div class="text-center space-y-5 animate-fade-in py-2">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-serif-title text-2xl font-bold text-forest">¡Gracias por tu pedido!</h4>
+              <p class="text-sm text-sage mt-1">Orden generada correctamente (simulación completada)</p>
+              <div class="inline-block mt-3 px-4 py-1.5 rounded-full bg-forest text-cream text-sm font-bold tracking-wider">
+                #${order.id}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-sage-soft p-4 text-left text-sm space-y-2">
+              <div class="flex justify-between"><span class="text-sage">Cliente:</span><strong class="text-forest">${order.customer}</strong></div>
+              <div class="flex justify-between"><span class="text-sage">Entrega:</span><strong class="text-forest text-right">${order.shippingLabel}</strong></div>
+              <div class="flex justify-between"><span class="text-sage">Ciudad:</span><strong class="text-forest">${order.city}</strong></div>
+              <div class="flex justify-between"><span class="text-sage">Pago:</span><strong class="text-forest">${order.paymentLabel}</strong></div>
+              <div class="border-t border-sage-soft pt-2 mt-2 flex justify-between text-base">
+                <span class="font-semibold text-forest">Total pagado:</span>
+                <strong class="text-forest">${formatMXN(order.total)}</strong>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+              <button onclick="closeCheckout(); switchTab('seguimiento');" class="px-6 py-3 rounded-xl text-sm font-semibold bg-forest hover:bg-forest-light text-cream shadow-sm">
+                Ver seguimiento del pedido
+              </button>
+              <button onclick="closeCheckout();" class="px-6 py-3 rounded-xl text-sm font-semibold bg-sage-light hover:bg-sage-soft text-forest">
+                Seguir explorando
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function goToPaymentStep() {
+      checkoutData.name = document.getElementById('ck-name').value.trim();
+      checkoutData.phone = document.getElementById('ck-phone').value.trim();
+      checkoutData.city = document.getElementById('ck-city').value;
+      checkoutData.address = document.getElementById('ck-address').value.trim();
+
+      if (!checkoutData.name || !checkoutData.phone || !checkoutData.address) {
+        showToast('Por favor completa nombre, teléfono y dirección');
+        return;
+      }
+      if (checkoutData.shippingType === 'regional' && checkoutData.paymentMethod === 'cash') {
+        checkoutData.paymentMethod = 'mercadopago';
+      }
+      checkoutStep = 2;
+      renderCheckoutStep();
+    }
+
+    function confirmOrder() {
+      const subtotal = getCartSubtotal();
+      const shipOpt = SHIPPING_OPTIONS[checkoutData.shippingType];
+      const paymentNames = {
+        mercadopago: 'Mercado Pago (Simulado)',
+        stripe: 'Tarjeta vía Stripe (Simulado)',
+        cash: 'Pago contra entrega'
+      };
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const newOrderId = `RM-2026-${randomNum}`;
+
+      const orderItems = cart.map(item => {
+        const p = products.find(pr => pr.id === item.productId);
+        // Descontar stock en tiempo real
+        if (p) p.stock = Math.max(0, p.stock - item.qty);
+        return { name: p ? p.name : 'Producto', qty: item.qty, price: p ? p.price : 0 };
+      });
+
+      const newOrder = {
+        id: newOrderId,
+        date: 'Justo ahora',
+        customer: checkoutData.name,
+        city: checkoutData.city,
+        shippingLabel: shipOpt.label,
+        paymentLabel: paymentNames[checkoutData.paymentMethod],
+        items: orderItems,
+        subtotal,
+        shippingCost: shipOpt.cost,
+        total: subtotal + shipOpt.cost,
+        status: 'Recibido'
+      };
+
+      orders.unshift(newOrder);
+      lastOrderId = newOrderId;
+      cart = [];
+      updateCartUI();
+      renderCatalog();
+      checkoutStep = 3;
+      renderCheckoutStep();
+      showToast(`Pedido #${newOrderId} confirmado`);
+    }
+
+    // ==================== VISTA SEGUIMIENTO ====================
+    function renderTracking() {
+      const container = document.getElementById('tracking-content');
+      const order = orders.find(o => o.id === lastOrderId) || orders[0];
+      if (!order) {
+        container.innerHTML = `<p class="text-sm text-sage text-center py-10">Aún no hay pedidos realizados.</p>`;
+        return;
+      }
+
+      const stepIdx = ORDER_STATUSES.indexOf(order.status);
+      const stepsMeta = [
+        { label: 'Pedido recibido', sub: 'Confirmado en tienda' },
+        { label: 'En preparación', sub: 'Empacando plantas' },
+        { label: 'En camino', sub: 'Ruta en la Península' },
+        { label: 'Entregado', sub: 'Recibido por cliente' }
+      ];
+
+      container.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-sage-soft mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-sage font-semibold">Número de orden</span>
+            <h3 class="text-2xl font-bold text-forest">#${order.id}</h3>
+            <p class="text-xs text-forest/70 mt-0.5">${order.customer} · ${order.city} · ${order.date}</p>
+          </div>
+          <span class="self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-sage-light text-forest border border-sage-soft">
+            Estatus: ${order.status}
+          </span>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+          ${stepsMeta.map((s, idx) => {
+            const done = idx <= stepIdx;
+            return `
+              <div class="flex sm:flex-col items-center sm:text-center gap-3 p-3 rounded-2xl border ${done ? 'bg-sage-light/60 border-forest/30' : 'bg-cream/50 border-sage-soft'}">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${done ? 'bg-forest text-cream' : 'bg-sage-soft text-forest/50'}">
+                  ${done ? '✓' : idx + 1}
+                </div>
+                <div>
+                  <div class="text-sm font-semibold ${done ? 'text-forest' : 'text-sage'}">${s.label}</div>
+                  <div class="text-[11px] text-sage">${s.sub}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-sage-soft">
+          <h4 class="font-semibold text-sm text-forest mb-3">Resumen de productos</h4>
+          <div class="space-y-2 text-sm">
+            ${order.items.map(i => `
+              <div class="flex justify-between">
+                <span class="text-forest/80">${i.qty}× ${i.name}</span>
+                <span class="font-medium text-forest">${formatMXN(i.qty * i.price)}</span>
+              </div>
+            `).join('')}
+            <div class="border-t border-sage-soft pt-2 mt-2 flex justify-between text-xs text-sage">
+              <span>${order.shippingLabel}</span>
+              <span>${order.shippingCost === 0 ? 'Gratis' : formatMXN(order.shippingCost)}</span>
+            </div>
+            <div class="flex justify-between font-bold text-base text-forest pt-1">
+              <span>Total</span>
+              <span>${formatMXN(order.total)}</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] text-sage mt-4 text-center">
+          Tip: Ve a la pestaña <strong>"Panel Admin"</strong> y cambia el estatus de este pedido para ver cómo se actualiza esta barra en tiempo real.
+        </p>
+      `;
+    }
+
+    // ==================== PANEL ADMINISTRADOR ====================
+    function renderAdmin() {
+      const ventasTotales = orders.reduce((s, o) => s + o.total, 0);
+      const pedidosActivos = orders.filter(o => o.status !== 'Entregado').length;
+      const bajoStock = products.filter(p => p.stock <= 5).length;
+
+      document.getElementById('admin-kpis').innerHTML = `
+        <div class="bg-white rounded-2xl border border-sage-soft p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-sage">Ventas del día</div>
+          <div class="text-2xl font-bold text-forest mt-1">${formatMXN(ventasTotales)}</div>
+          <div class="text-[11px] text-forest/60 mt-1">${orders.length} ${orders.length === 1 ? 'orden registrada' : 'órdenes registradas'}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sage-soft p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-sage">Pedidos activos</div>
+          <div class="text-2xl font-bold text-forest mt-1">${pedidosActivos}</div>
+          <div class="text-[11px] text-forest/60 mt-1">Pendientes de entregar</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sage-soft p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-sage">Bajo stock (≤ 5)</div>
+          <div class="text-2xl font-bold ${bajoStock > 0 ? 'text-earth-dark' : 'text-forest'} mt-1">${bajoStock} productos</div>
+          <div class="text-[11px] text-forest/60 mt-1">Requieren reabastecimiento</div>
+        </div>
+      `;
+
+      document.getElementById('admin-inventory-body').innerHTML = products.map(p => {
+        const badge = p.stock === 0
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">Agotado</span>`
+          : p.stock <= 5
+            ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Bajo stock</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Disponible</span>`;
+
+        return `
+          <tr class="hover:bg-cream/50 transition-colors">
+            <td class="px-5 py-3.5 font-semibold text-forest whitespace-nowrap">${p.name}</td>
+            <td class="px-5 py-3.5 text-sage whitespace-nowrap">${p.category}</td>
+            <td class="px-5 py-3.5">
+              <div class="flex items-center gap-1">
+                <span class="text-sage">$</span>
+                <input type="number" min="1" value="${p.price}"
+                  onchange="updateProductField(${p.id}, 'price', this.value)"
+                  class="w-20 px-2 py-1 rounded-lg border border-sage-soft bg-white text-sm font-semibold text-forest" />
+              </div>
+            </td>
+            <td class="px-5 py-3.5">
+              <div class="flex items-center gap-1.5">
+                <button onclick="adjustStock(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-sage-light hover:bg-sage-soft text-forest font-bold">−</button>
+                <span class="w-7 text-center font-semibold text-forest">${p.stock}</span>
+                <button onclick="adjustStock(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-sage-light hover:bg-sage-soft text-forest font-bold">+</button>
+              </div>
+            </td>
+            <td class="px-5 py-3.5 whitespace-nowrap">${badge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('admin-orders-body').innerHTML = orders.map(o => `
+        <tr class="hover:bg-cream/50 transition-colors">
+          <td class="px-5 py-3.5 font-bold text-forest whitespace-nowrap">#${o.id}</td>
+          <td class="px-5 py-3.5 whitespace-nowrap">
+            <div class="font-medium text-forest">${o.customer}</div>
+            <div class="text-xs text-sage">${o.city}</div>
+          </td>
+          <td class="px-5 py-3.5 text-xs text-forest/80 max-w-[180px]">${o.shippingLabel}</td>
+          <td class="px-5 py-3.5 font-bold text-forest whitespace-nowrap">${formatMXN(o.total)}</td>
+          <td class="px-5 py-3.5">
+            <select onchange="updateOrderStatus('${o.id}', this.value)"
+              class="px-3 py-1.5 rounded-xl border border-sage-soft bg-white text-xs font-semibold text-forest focus:outline-none focus:ring-2 focus:ring-sage">
+              ${ORDER_STATUSES.map(st => `<option ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateProductField(id, field, value) {
+      const p = products.find(pr => pr.id === id);
+      if (!p) return;
+      const num = parseInt(value, 10);
+      if (!isNaN(num) && num >= 0) {
+        p[field] = num;
+        renderCatalog();
+        renderAdmin();
+        showToast(`Precio de "${p.name}" actualizado`);
+      }
+    }
+
+    function adjustStock(id, delta) {
+      const p = products.find(pr => pr.id === id);
+      if (!p) return;
+      p.stock = Math.max(0, p.stock + delta);
+      renderCatalog();
+      renderAdmin();
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      lastOrderId = orderId;
+      renderAdmin();
+      showToast(`Orden #${orderId} → ${newStatus}`);
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryFilters();
+      renderCatalog();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
